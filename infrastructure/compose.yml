@@ -1,0 +1,30 @@
+services:
+
+  postgres:
+    image: postgres:18
+    container_name: bjj-postgres
+    restart: unless-stopped
+
+    ports:
+      - "5432:5432"
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+
+  kafka:
+    image: apache/kafka:4.3.1
+    container_name: bjj-kafka
+    restart: unless-stopped
+
+    ports:
+      - "9092:9092"
+
+
+volumes:
+  postgres_data:
