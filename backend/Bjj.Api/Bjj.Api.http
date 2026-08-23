@@ -1,0 +1,34 @@
+@Bjj.Api_HostAddress = http://localhost:5162
+
+GET {{Bjj.Api_HostAddress}}/health
+Accept: application/json
+
+###
+
+GET {{Bjj.Api_HostAddress}}/api/techniques
+Accept: application/json
+
+###
+
+GET {{Bjj.Api_HostAddress}}/api/techniques?category=sweep&take=20
+Accept: application/json
+
+###
+
+GET {{Bjj.Api_HostAddress}}/api/techniques/1
+Accept: application/json
+
+###
+
+POST {{Bjj.Api_HostAddress}}/api/techniques
+Content-Type: application/json
+
+{
+  "name": "Hip Escape",
+  "description": "Fundamental shrimp to create space from bottom.",
+  "category": "escape",
+  "startingPosition": "mount",
+  "endingPosition": "guard",
+  "giType": "both",
+  "difficulty": "beginner"
+}
